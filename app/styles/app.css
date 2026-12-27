@@ -84,3 +84,47 @@ nav.tabs .inner{max-width:520px;margin:0 auto;display:flex;align-items:center;ju
 .toast.show{opacity:1;transform:translate(-50%,0)}
 :focus-visible{outline:3px solid var(--water);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- stage 2: food, water, targets ---------- */
+.note-btn{display:block;width:100%;text-align:left;border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:600}
+.water-strip{display:flex;align-items:center;gap:12px;margin-top:12px}
+.ebody{flex:1;min-width:0;display:flex;flex-direction:column}
+.ebody b{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ebody small{font-size:12px;font-weight:500;color:var(--muted);margin-top:2px;line-height:1.35}
+.nums{font-size:12px;font-weight:700;text-align:right;white-space:nowrap;line-height:1.35}
+.btn.sip{min-height:44px;padding:0 14px;background:var(--water);color:var(--on-water);box-shadow:none}
+.elist,.flist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.erow{display:flex;align-items:center;gap:12px;background:var(--card);box-shadow:var(--shadow);border-radius:var(--radius-md);padding:10px 8px 10px 12px}
+.erow .btn{min-height:40px;padding:0 12px;box-shadow:none;border:1.5px solid var(--line)}
+.x-btn{width:40px;height:40px;flex:none;border:0;background:none;border-radius:12px;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.x-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin:10px 4px}
+.search{width:100%;min-height:48px;margin-top:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.toggle.seg{margin-top:10px;width:100%}
+.toggle.seg button{flex:1;min-width:0;padding:0 4px}
+#food-list{margin-top:12px}
+.frow{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);box-shadow:var(--shadow);border:0;border-radius:var(--radius-md);padding:12px;cursor:pointer;min-height:56px}
+.frow .ebody b{white-space:normal}
+.frow .add{width:32px;height:32px;flex:none;border-radius:11px;background:var(--food);color:var(--on-food);display:flex;align-items:center;justify-content:center}
+.frow .add svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6}
+.frow .add.flip{background:var(--track);color:var(--ink);transform:rotate(180deg)}
+.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.02em;padding:2px 7px;border-radius:8px;margin-right:6px}
+.badge.best{background:var(--move);color:var(--on-move)}
+.badge.solid{background:var(--note);color:var(--note-ink)}
+.badge.aware{background:var(--food);color:var(--on-food)}
+.link-btn{display:inline-flex;align-items:center;gap:4px;min-height:40px;border:0;background:none;font-weight:700;font-size:14px;color:var(--ink);cursor:pointer;padding:0 4px}
+.link-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
+.chain-h{font-family:var(--font-display);font-size:22px;font-weight:800;margin:4px 4px 10px}
+.btn.wide{width:100%;margin-top:14px}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4}
+.added-bar{position:sticky;bottom:0;margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);box-shadow:var(--shadow);border-radius:var(--radius-md);padding:10px 10px 10px 14px;font-size:13px}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:13px;font-weight:700}
+.field em{font-style:normal;font-weight:500;color:var(--muted)}
+.txtin.wide{width:100%;font-size:16px}
+select.txtin{appearance:none;-webkit-appearance:none}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;font-weight:600;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--food)}
+.toast.has-act{pointer-events:auto;display:flex;align-items:center;gap:12px}
+.toast-act{border:0;background:none;color:var(--ground);font-weight:800;text-decoration:underline;cursor:pointer;min-height:32px;padding:0 4px}

@@ -1,9 +1,10 @@
 /* Footing service worker. Bump CACHE on every release so installed copies update. */
-const CACHE = 'footing-v0.1.1';
+const CACHE = 'footing-v0.2.0';
 const SHELL = [
   '/app', '/app/index.html',
   '/app/styles/tokens.css', '/app/styles/app.css',
-  '/app/scripts/config.js', '/app/scripts/store.js', '/app/scripts/app.js',
+  '/app/scripts/config.js', '/app/scripts/store.js', '/app/scripts/targets.js', '/app/scripts/app.js',
+  '/app/data/foods.js',
   '/manifest.json', '/assets/icons/favicon.svg', '/assets/icons/icon-192.png', '/assets/icons/icon-512.png'
 ];
 self.addEventListener('install', (e) => {
