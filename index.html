@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14130F">
+<meta name="theme-color" content="#FFF6EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0E17" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Footing: one place for what you ate and how you moved. No account, no streaks, works offline.">
 <title>Footing: food and movement, one calm day</title>
 <link rel="manifest" href="/manifest.json">
@@ -19,18 +20,18 @@
   .wrap{max-width:720px;margin:0 auto;padding:48px 24px 64px}
   .mark{display:flex;gap:6px;margin-bottom:28px}.mark span{width:14px;height:44px;border-radius:7px}
   h1{font-family:var(--font-display);font-weight:800;font-size:clamp(40px,8vw,64px);letter-spacing:-.03em;line-height:1;margin:0 0 18px}
-  h1 em{font-style:normal;color:var(--clay)} h1 i{font-style:normal;color:var(--moss)}
+  h1 em,h1 i{font-style:normal;padding:0 .12em;border-radius:.18em} h1 em{background:var(--food);color:var(--on-food)} h1 i{background:var(--move);color:var(--on-move)}
   p{font-size:18px;line-height:1.55;color:var(--muted);max-width:560px}
   .cta{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:16px;background:var(--ink);color:var(--ground);font-weight:700;text-decoration:none;margin-top:12px}
   ul{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:10px}
-  li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px}
+  li{background:var(--card);box-shadow:var(--shadow);border-radius:20px;padding:14px 16px;font-size:15px}
   li b{display:block;margin-bottom:2px}
   footer{margin-top:48px;font-size:13px;color:var(--muted)} footer a{color:var(--muted)}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <div class="mark" aria-hidden="true"><span style="background:var(--clay)"></span><span style="background:var(--moss);margin-top:10px"></span></div>
+  <div class="mark" aria-hidden="true"><span style="background:var(--food)"></span><span style="background:var(--move);margin-top:10px"></span></div>
   <h1>What you <em>ate</em>.<br>How you <i>moved</i>.<br>One calm day.</h1>
   <p>Footing keeps your meals and workouts in the same place. Log it, glance at your day, close the app. No account, no streaks, and your data stays on your device.</p>
   <a class="cta" href="/app">Open Footing</a>
