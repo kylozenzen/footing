@@ -1,0 +1,23 @@
+/* Footing design tokens. Change colors here and the whole app follows. */
+:root{
+  --ground:#14130F;
+  --card:#1C1A15;
+  --line:#2E2B24;
+  --ink:#F1ECE2;
+  --muted:#A8A193;
+  --faint:#4A463C;
+  --clay:#E58E63;      /* food */
+  --clay-ink:#1A0F09;
+  --moss:#6CC4A1;      /* movement */
+  --moss-ink:#08170F;
+  --moss-wash:#1F2621;
+  --moss-wash-ink:#CFE9DD;
+  --water:#7FB2E5;
+  --radius-lg:22px;
+  --radius-md:16px;
+  --radius-sm:12px;
+  --font-display:'Bricolage Grotesque',system-ui,sans-serif;
+  --font-body:'Hanken Grotesk',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
