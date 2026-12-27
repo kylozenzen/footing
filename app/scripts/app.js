@@ -6,6 +6,21 @@
   const CFG = window.FOOTING_CONFIG;
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  /* ---------- theme ---------- */
+  const THEME_COLORS = { light: '#FFF6EA', dark: '#0F0E17' };
+  const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false, addEventListener() {} };
+  function applyTheme() {
+    const pick = S().settings.theme || 'auto';
+    document.documentElement.dataset.theme = pick;
+    // Two theme-color tags: one for light, one for dark. Auto keeps each on its own color;
+    // a fixed pick paints both with the picked look so the phone's status bar matches.
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+      const own = (m.getAttribute('media') || '').includes('dark') ? 'dark' : 'light';
+      m.setAttribute('content', THEME_COLORS[pick === 'auto' ? own : pick]);
+    });
+  }
+  if (darkQuery.addEventListener) darkQuery.addEventListener('change', applyTheme);
+
   /* ---------- helpers ---------- */
   function toast(msg) {
     const t = $('#toast'); t.textContent = msg; t.classList.add('show');
@@ -25,23 +40,25 @@
   const views = {
     today() {
       const t = S().profile.targets;
+      const food = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M3 3v8a2 2 0 0 0 2 2M17 3c-2 2-2 6 0 9v9"/></svg>';
+      const move = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>';
       return `
         <h1 class="screen">${greeting()}</h1>
         <section class="rails" aria-label="Today at a glance" style="margin-top:12px">
-          <div class="card rail">
-            <div class="label food"><span class="dot bg-food"></span>Food</div>
-            <div class="big">0<small> / ${t.protein} g</small></div>
-            <div style="font-size:12px;color:var(--muted)">protein</div>
-            <div class="bar"><span class="bg-food" style="width:0%"></span></div>
-            <div style="font-size:12px;color:var(--muted);margin-top:10px">0 / ${t.calories} cal</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:4px">0 / ${t.water} oz water</div>
+          <div class="rail food">
+            <div class="rail-h">Food${food}</div>
+            <div class="big">0<small> g</small></div>
+            <div class="sub">of ${t.protein} g protein</div>
+            <div class="bar"><span style="width:0%"></span></div>
+            <div class="line">0 / ${t.calories} cal</div>
+            <div class="line">0 / ${t.water} oz water</div>
           </div>
-          <div class="card rail">
-            <div class="label move"><span class="dot bg-move"></span>Movement</div>
+          <div class="rail move">
+            <div class="rail-h">Moved${move}</div>
             <div class="big">0<small> min</small></div>
-            <div style="font-size:12px;color:var(--muted)">nothing yet</div>
-            <div class="bar"><span class="bg-move" style="width:0%"></span></div>
-            <div style="font-size:12px;color:var(--muted);margin-top:10px">No plan for today</div>
+            <div class="sub">nothing yet</div>
+            <div class="bar"><span style="width:0%"></span></div>
+            <div class="line">No plan for today</div>
           </div>
         </section>
         <div class="empty"><b>A blank day.</b>Tap the plus to log what you ate or how you moved. That's the whole job.</div>`;
@@ -124,6 +141,7 @@
     openSheet('Settings', `
       <div class="srow"><div class="lab">Your name<small>Shown in the greeting</small></div>
         <input class="txtin" id="set-name" value="${esc(s.profile.name)}" placeholder="optional" aria-label="Your name"></div>
+      <div class="srow"><div class="lab">Look<small>Auto uses Sunrise by day and After Hours when your phone is in dark mode</small></div>${toggle('theme', s.settings.theme || 'auto', [['auto', 'Auto'], ['light', 'Day'], ['dark', 'Night']])}</div>
       <div class="srow"><div class="lab">Weight</div>${toggle('weight', s.profile.units.weight, [['lb', 'lb'], ['kg', 'kg']])}</div>
       <div class="srow"><div class="lab">Distance</div>${toggle('distance', s.profile.units.distance, [['mi', 'mi'], ['km', 'km']])}</div>
       <div class="srow"><div class="lab">Water</div>${toggle('volume', s.profile.units.volume, [['oz', 'oz'], ['ml', 'ml']])}</div>
@@ -157,7 +175,7 @@
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader();
     r.onload = () => {
-      try { Store.importJSON(r.result); closeSheet(); go(route); toast('Backup restored'); }
+      try { Store.importJSON(r.result); applyTheme(); closeSheet(); go(route); toast('Backup restored'); }
       catch (_) { toast("That file isn't a Footing backup"); }
     };
     r.readAsText(f);
@@ -169,11 +187,18 @@
     const el = e.target.closest('[data-act]'); if (!el) return;
     const act = el.dataset.act;
     if (act === 'soon') toast(`Coming in a later stage: ${el.dataset.what.toLowerCase()}`);
-    if (act === 'set') { Store.update((st) => { st.profile.units[el.dataset.key] = el.dataset.val; }); openSettings(); }
+    if (act === 'set') {
+      Store.update((st) => {
+        if (el.dataset.key === 'theme') st.settings.theme = el.dataset.val;
+        else st.profile.units[el.dataset.key] = el.dataset.val;
+      });
+      applyTheme();
+      openSettings();
+    }
     if (act === 'export') exportData();
     if (act === 'import') $('#import-file').click();
     if (act === 'install' && installEvent) { installEvent.prompt(); await installEvent.userChoice; installEvent = null; openSettings(); }
-    if (act === 'wipe' && confirm('Delete all Footing data on this device? Export a backup first if you want one.')) { Store.reset(); closeSheet(); go('today'); toast('Cleared'); }
+    if (act === 'wipe' && confirm('Delete all Footing data on this device? Export a backup first if you want one.')) { Store.reset(); applyTheme(); closeSheet(); go('today'); toast('Cleared'); }
   });
   $('#open-log').addEventListener('click', openLog);
   $('#open-settings').addEventListener('click', openSettings);
@@ -182,5 +207,6 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#sheet').classList.contains('open')) closeSheet(); });
   window.addEventListener('hashchange', () => go(location.hash.slice(1)));
 
+  applyTheme();
   go(location.hash.slice(1) || 'today');
 })();

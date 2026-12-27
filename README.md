@@ -12,7 +12,7 @@ Food and movement, one calm day. Footing replaces two older apps, Moved (workout
 ├── privacy.html          plain-language privacy page
 ├── app/index.html        the app (served at /app)
 ├── app/scripts/          config.js (editable settings), store.js (saved data), app.js (shell)
-├── app/styles/           tokens.css (colors, fonts), app.css
+├── app/styles/           tokens.css (Sunrise day look, After Hours night look, fonts), app.css
 ├── assets/icons/         favicon, app icons, maskable icons
 ├── manifest.json         install support
 ├── sw.js                 offline cache (bump CACHE on each release)
@@ -30,7 +30,7 @@ No build step: plain HTML, CSS and JavaScript. Netlify publishes the repo root a
 
 ## Build stages
 
-1. Shell: install, icons, colors and fonts, four-tab nav, settings, About ← this
+1. Shell: install, icons, colors and fonts, four-tab nav, settings, About (plus the Sunrise and After Hours looks)
 2. Food: targets from your stats, food list, fast food guide, numpad, Recent and My Foods (from Steady)
 3. Workouts: active workout, exercise library, templates, rest timer, session recovery (from Moved)
 4. Today: the two rails and the timeline

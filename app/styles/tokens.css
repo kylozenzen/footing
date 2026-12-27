@@ -1,19 +1,70 @@
-/* Footing design tokens. Change colors here and the whole app follows. */
+/* Footing design tokens.
+   Sunrise is the day look, After Hours is the night look.
+   <html data-theme="auto|light|dark">: auto follows the phone's setting. */
+:root,
+[data-theme="light"]{
+  --ground:#FFF6EA;
+  --card:#FFFFFF;
+  --card-border:0;
+  --line:#F1E4D0;
+  --ink:#1E1A14;
+  --muted:#5F574A;
+  --faint:#D9CBB4;
+  --food:#FF7A45;      /* tangerine */
+  --on-food:#2A1206;
+  --move:#1FC7A2;      /* teal */
+  --on-move:#06251D;
+  --water:#4DA3FF;
+  --on-water:#071A2E;
+  --note:#FFE3A3;
+  --note-ink:#3A2A05;
+  --nav-bg:#FFFFFF;
+  --log-bg:#1E1A14;
+  --log-ink:#FFF6EA;
+  --danger:#B3261E;
+  --danger-line:#F3C2BC;
+  --shadow:0 8px 24px rgba(120,80,30,.10);
+  --scrim:rgba(30,26,20,.35);
+  --track:rgba(0,0,0,.16);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ground:#0F0E17;
+  --card:#1B1A2A;
+  --card-border:0;
+  --line:#2C2A44;
+  --ink:#FFFFFF;
+  --muted:#B9B6D0;
+  --faint:#4A4766;
+  --food:#FF6B6B;      /* coral */
+  --on-food:#2A0707;
+  --move:#B8F35A;      /* lime */
+  --on-move:#182A04;
+  --water:#5BC8FF;
+  --on-water:#071A2E;
+  --note:#2A2350;
+  --note-ink:#E4DEFF;
+  --nav-bg:#0F0E17;
+  --log-bg:#B8F35A;
+  --log-ink:#0F0E17;
+  --danger:#FF9B8A;
+  --danger-line:#5A2A24;
+  --shadow:none;
+  --scrim:rgba(15,14,23,.6);
+  --track:rgba(0,0,0,.22);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"]{
+    --ground:#0F0E17; --card:#1B1A2A; --card-border:0; --line:#2C2A44; --ink:#FFFFFF; --muted:#B9B6D0; --faint:#4A4766;
+    --food:#FF6B6B; --on-food:#2A0707; --move:#B8F35A; --on-move:#182A04; --water:#5BC8FF; --on-water:#071A2E;
+    --note:#2A2350; --note-ink:#E4DEFF; --nav-bg:#0F0E17; --log-bg:#B8F35A; --log-ink:#0F0E17;
+    --danger:#FF9B8A; --danger-line:#5A2A24; --shadow:none; --scrim:rgba(15,14,23,.6); --track:rgba(0,0,0,.22);
+    color-scheme:dark;
+  }
+}
 :root{
-  --ground:#14130F;
-  --card:#1C1A15;
-  --line:#2E2B24;
-  --ink:#F1ECE2;
-  --muted:#A8A193;
-  --faint:#4A463C;
-  --clay:#E58E63;      /* food */
-  --clay-ink:#1A0F09;
-  --moss:#6CC4A1;      /* movement */
-  --moss-ink:#08170F;
-  --moss-wash:#1F2621;
-  --moss-wash-ink:#CFE9DD;
-  --water:#7FB2E5;
-  --radius-lg:22px;
+  --radius-lg:26px;
   --radius-md:16px;
   --radius-sm:12px;
   --font-display:'Bricolage Grotesque',system-ui,sans-serif;

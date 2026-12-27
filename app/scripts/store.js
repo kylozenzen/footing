@@ -12,7 +12,7 @@
     sessions: [],    // workout sessions in Moved's shape                    (stage 3)
     foods: { mine: [], recent: [] },                                         // (stage 2)
     plans: {},       // { 'YYYY-MM-DD' (week start, Monday): { days: [...] } } (stage 5)
-    settings: { restTimer: false, restSeconds: 90, onboardingSeen: false }
+    settings: { theme: 'auto', restTimer: false, restSeconds: 90, onboardingSeen: false }
   });
 
   // Upgrades older saved records to the current schema. Add a step per schema bump.

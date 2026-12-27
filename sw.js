@@ -1,5 +1,5 @@
 /* Footing service worker. Bump CACHE on every release so installed copies update. */
-const CACHE = 'footing-v0.1.0';
+const CACHE = 'footing-v0.1.1';
 const SHELL = [
   '/app', '/app/index.html',
   '/app/styles/tokens.css', '/app/styles/app.css',
