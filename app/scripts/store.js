@@ -7,10 +7,11 @@
   const DEFAULTS = () => ({
     schema: SCHEMA,
     createdAt: new Date().toISOString(),
-    profile: { name: '', units: { weight: 'lb', distance: 'mi', volume: 'oz' }, stats: null, targets: { protein: 150, calories: 2200, water: 100 } },
-    entries: [],     // { id, ts, kind: 'food'|'move'|'water'|'weight', ... }  (stage 2+)
+    profile: { name: '', units: { weight: 'lb', distance: 'mi', volume: 'oz' }, stats: null, targets: { protein: 150, calories: 2200, water: 100 }, targetsSource: 'default' },
+    entries: [],     // { id, ts, kind: 'food'|'water'|'move'|'weight', ... }
+                     // food: { name, protein, calories, src }  water: { oz }
     sessions: [],    // workout sessions in Moved's shape                    (stage 3)
-    foods: { mine: [], recent: [] },                                         // (stage 2)
+    foods: { mine: [], recent: [] },  // mine: { id, name, protein, calories }  recent: last 12 foods logged
     plans: {},       // { 'YYYY-MM-DD' (week start, Monday): { days: [...] } } (stage 5)
     settings: { theme: 'auto', restTimer: false, restSeconds: 90, onboardingSeen: false }
   });
@@ -25,6 +26,9 @@
       foods: { ...base.foods, ...(data.foods || {}) },
       settings: { ...base.settings, ...(data.settings || {}) }
     };
+    if (!Array.isArray(merged.entries)) merged.entries = [];
+    if (!Array.isArray(merged.foods.mine)) merged.foods.mine = [];
+    if (!Array.isArray(merged.foods.recent)) merged.foods.recent = [];
     merged.schema = SCHEMA;
     return merged;
   }
